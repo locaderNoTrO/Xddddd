@@ -1,0 +1,29 @@
+name: Build NoTrO AR Tag APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unzip project if zipped
+        run: |
+          for Z in $(find . -maxdepth 2 -name \*.zip); do
+            echo Extracting $Z
+            unzip -o -q $
